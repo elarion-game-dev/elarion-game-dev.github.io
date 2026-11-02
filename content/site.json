@@ -51,7 +51,7 @@
     "heading": "Follow me on socials"
   },
   "footer": {
-    "note": "No cookies, no tracking."
+    "note": ""
   },
   "effects": {
     "crt": {
@@ -98,7 +98,7 @@
       "Dev updates",
       "Free gifts"
     ],
-    "perkIcon": "star",
+    "perkIcon": "dot",
     "perkImage": "",
     "perkIconColor": "accent",
     "perkIconSize": 14,
@@ -108,11 +108,11 @@
     "trustText": "",
     "requireConsent": false,
     "consentText": "",
-    "successTitle": "Almost there! Check your inbox.",
-    "successBody": "I've sent you a confirmation link. Click it to finish subscribing. Nothing there after a few minutes? Check your spam folder.",
+    "successTitle": "Check your inbox",
+    "successBody": "I've sent you an email with a confirmation link. Click it to finish subscribing. If it hasn't arrived after a few minutes, check your spam folder.",
     "closedMessage": "Sign-ups open very soon. Check back in a day or two!",
-    "confirmedTitle": "You're in. Welcome aboard!",
-    "confirmedBody": "Thanks for confirming your email. Playtest invites, screenshots and development updates will land straight in your inbox.",
+    "confirmedTitle": "Thanks for subscribing!",
+    "confirmedBody": "Your email is confirmed, so you're on the list. I'll write when there's news about the game or an early build you can play.",
     "showOnNews": true
   },
   "wishlist": {
@@ -230,7 +230,7 @@
   },
   "news": {
     "heading": "News",
-    "intro": "Development updates, new builds and behind-the-scenes notes.",
+    "intro": "What I'm working on, plus new builds when they're ready.",
     "readMoreLabel": "Read more",
     "posts": [
       {
@@ -239,8 +239,8 @@
         "date": "2026-10-25",
         "image": "",
         "imageAlt": "",
-        "summary": "The site is live. This is where development news will land.",
-        "body": "This is where I'll post development news: new builds, screenshots, concept art and the occasional deep-dive into how things work.\n\nWant it all first? Join the newsletter. Subscribers get early playtest access.",
+        "summary": "The site is up. Development news goes here from now on.",
+        "body": "I'll post development news here: new builds, screenshots, concept art, and now and then a longer post about how something in the game works.\n\nNewsletter subscribers hear about early playtests first.",
         "url": "",
         "linkLabel": ""
       }
@@ -248,7 +248,7 @@
   },
   "press": {
     "heading": "Press kit",
-    "intro": "Everything you need to write about Elarion. All images and logos may be used in coverage.",
+    "intro": "Logos, images and facts about Elarion for press and content creators. You're free to use all of it in coverage.",
     "sections": [
       {
         "id": "factsheet",
@@ -318,7 +318,7 @@
         "url": "https://elarion-game-dev.github.io/"
       }
     ],
-    "description": "Elarion is an independent game developer. The first game is in development and will be announced soon.\n\nJoin the newsletter for early playtest access and exclusive development updates.",
+    "description": "Elarion is an independent game developer. The first game is in development and will be announced soon.\n\nNewsletter subscribers get development updates and early playtest access.",
     "history": "",
     "features": [],
     "images": [],
@@ -342,7 +342,7 @@
     "videos": [],
     "quotes": [],
     "team": [],
-    "contact": "For press enquiries, review copies and interviews, get in touch."
+    "contact": "For press enquiries or review copies, get in touch."
   },
   "socials": [
     {
@@ -382,10 +382,10 @@
     "body": ""
   },
   "seo": {
-    "title": "Elarion · Indie game developer",
-    "description": "Elarion is an indie game developer. Join the newsletter for early playtest access and exclusive development updates.",
-    "ogImage": "/assets/img/og.png",
-    "ogImageAlt": "Elarion: get early playtest access and exclusive development updates",
+    "title": "Elarion | Indie game developer",
+    "description": "I'm making a game about slaying hordes of enemies with absurdly powerful spells. Subscribe to the newsletter for dev updates and early builds.",
+    "ogImage": "/assets/img/share.png",
+    "ogImageAlt": "Elarion: making a game about slaying hordes of enemies with absurdly powerful spells",
     "indexable": true
   }
 }

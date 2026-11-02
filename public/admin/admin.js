@@ -3,6 +3,7 @@
 // that triggers the deploy workflow.
 
 import { DEPLOY, VERSION } from '../assets/lib/deploy.mjs';
+import { MARK_PATH } from '../assets/lib/icons.mjs';
 import { pageIdForPath, perkCss, previewPages, renderPage, sortedPosts } from '../assets/lib/render.mjs';
 import { DEFAULT_SETTINGS, normalizeSettings } from '../assets/lib/settings.mjs';
 import { FONTS, PRESETS, PRESET_KEYS, fontFaces, fontStack, themeCss } from '../assets/lib/themes.mjs';
@@ -248,7 +249,7 @@ function showLogin(message) {
         }
       },
     },
-    h('div', { class: 'login-brand' }, sigil(), h('span', {}, 'Elarion'), h('span', { class: 'login-tag' }, 'admin')),
+    h('div', { class: 'login-brand' }, mark(), h('span', {}, 'Elarion'), h('span', { class: 'login-tag' }, 'admin')),
     h('h1', {}, 'Sign in with a GitHub token'),
     h(
       'p',
@@ -312,12 +313,12 @@ function signOut() {
 
 // --- workspace --------------------------------------------------------------------------
 
-function sigil() {
+function mark() {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('viewBox', '0 0 24 24');
-  svg.setAttribute('class', 'sigil');
+  svg.setAttribute('viewBox', '0 0 16 16');
+  svg.setAttribute('class', 'mark');
   svg.setAttribute('aria-hidden', 'true');
-  svg.innerHTML = '<path fill="currentColor" d="M12 1.5c.6 4.9 2.6 8.9 10.5 10.5-7.9 1.6-9.9 5.6-10.5 10.5C11.4 17.6 9.4 13.6 1.5 12 9.4 10.4 11.4 6.4 12 1.5z"/>';
+  svg.innerHTML = `<rect width="16" height="16" rx="3" fill="currentColor"/><path fill="#fff" d="${MARK_PATH}"/>`;
   return svg;
 }
 
@@ -381,7 +382,7 @@ function showWorkspace() {
   const topbar = h(
     'header',
     { class: 'topbar' },
-    h('a', { class: 'topbar-brand', href: app.siteUrl + '/', target: '_blank', rel: 'noopener noreferrer' }, sigil(), h('span', {}, app.settings.site.name), h('span', { class: 'login-tag' }, 'admin')),
+    h('a', { class: 'topbar-brand', href: app.siteUrl + '/', target: '_blank', rel: 'noopener noreferrer' }, mark(), h('span', {}, app.settings.site.name), h('span', { class: 'login-tag' }, 'admin')),
     h('div', { class: 'topbar-status', 'aria-live': 'polite' }, ui.dot, ui.status),
     ui.deploy,
     h(

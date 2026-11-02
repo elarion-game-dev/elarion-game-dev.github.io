@@ -117,7 +117,7 @@ function menuLook(app) {
     'Colours, size and shadow of the top menu bar. The font and boldness of its links are under Text styles → Menu links.',
     h('div', { class: 'grid-2' }, colorChoice(app, `${p}.background`, { label: 'Bar colour', options: NAV_COLORS, fallback: '#101828' }), range(app, `${p}.opacity`, { label: 'Bar opacity', min: 30, max: 100, unit: '%' })),
     h('div', { class: 'grid-2' }, colorChoice(app, `${p}.linkColor`, { label: 'Links', options: NAV_COLORS }), colorChoice(app, `${p}.activeColor`, { label: 'Current page and hover', options: NAV_COLORS })),
-    h('div', { class: 'grid-2' }, colorChoice(app, `${p}.iconColor`, { label: 'Social icons', options: NAV_COLORS }), colorChoice(app, `${p}.dividerColor`, { label: 'Star dividers', options: NAV_COLORS })),
+    h('div', { class: 'grid-2' }, colorChoice(app, `${p}.iconColor`, { label: 'Social icons', options: NAV_COLORS }), colorChoice(app, `${p}.dividerColor`, { label: 'Dividers', options: NAV_COLORS })),
     h('div', { class: 'grid-2' }, range(app, `${p}.size`, { label: 'Size', min: 70, max: 160, step: 5, unit: '%', help: 'Phones always get the full-screen menu.' }), select(app, `${p}.shadow`, { label: 'Shadow', options: NAV_SHADOWS })),
     h('div', { class: 'button-row' }, h('button', { type: 'button', class: 'btn btn-ghost btn-sm', onclick: () => app.goto('text') }, icon('type'), 'Menu link font'))
   );
@@ -149,7 +149,7 @@ function pages(app) {
       'Menu style',
       'On phones the menu folds into a button in the top-left corner.',
       select(app, 'nav.style', { label: 'Style', options: NAV_STYLES }),
-      toggle(app, 'nav.dividers', { label: 'Star dividers between menu items' }),
+      toggle(app, 'nav.dividers', { label: 'Dividers between menu items' }),
       toggle(app, 'nav.showSocials', { label: 'Social icons at the end of the menu', help: 'Choose which links appear there under Social links.' })
     ),
     menuLook(app),
@@ -234,7 +234,7 @@ function home(app) {
         ? [
             image(app, 'home.logoImage', {
               label: 'Logo or key art banner (optional)',
-              help: 'Without an image, the site name is shown as a large wordmark with the star mark.',
+              help: 'Without an image, the site name is shown as a large wordmark.',
               upload: { maxWidth: 1600, maxHeight: 900, format: 'image/png', name: 'home-logo' },
             }),
             text(app, 'home.logoImageAlt', { label: 'Image description', maxlength: 200, help: 'Defaults to the site name.' }),
@@ -570,12 +570,12 @@ function brand(app) {
       text(app, 'site.name', { label: 'Site name', maxlength: 60 }),
       image(app, 'theme.logo', {
         label: 'Menu logo (optional)',
-        help: 'Square image shown next to the name in the menu and footer. Without one, the star mark is used in your accent colour.',
+        help: 'Square image shown next to the site name in the classic menu. Without one, only the name is shown.',
         upload: { maxWidth: 256, maxHeight: 256, format: 'image/png', name: 'logo' },
       }),
       image(app, 'theme.favicon', {
         label: 'Browser tab icon (optional)',
-        help: 'Square image, at least 180×180. Without one, the star mark is used.',
+        help: 'Square image, at least 180×180. Without one, an "E" in your accent colour is used.',
         upload: { maxWidth: 256, maxHeight: 256, format: 'image/png', name: 'favicon' },
       }),
       text(app, 'site.copyrightName', { label: 'Copyright name (footer)', maxlength: 80 })

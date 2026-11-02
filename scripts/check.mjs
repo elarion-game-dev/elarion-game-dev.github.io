@@ -199,7 +199,7 @@ await test('Menu switches remove pages, links and the feed', () => {
   assert.ok(!off['index.html'].includes('class="site-header"'), 'no header when the menu is empty and the logo shows');
 });
 
-await test('Menu shows the pages, star dividers and only socials that have a link', () => {
+await test('Menu shows the pages, dividers and only socials that have a link', () => {
   const s = structuredClone(DEFAULT_SETTINGS);
   s.socials = [
     { platform: 'discord', url: 'https://discord.gg/abc', label: '', inMenu: true, inBand: false },

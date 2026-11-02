@@ -1,7 +1,7 @@
 // Renders every public page from the settings object. Used by the build (Node) and by the
 // admin's live preview (browser), so what you see in the preview is exactly what gets published.
 
-import { BRAND_ICONS, perkIconSvg } from './icons.mjs';
+import { BRAND_ICONS, markSvg, perkIconSvg } from './icons.mjs';
 import { markdown } from './markdown.mjs';
 import { resolveProvider } from './providers.mjs';
 import { NAV_IDS } from './settings.mjs';
@@ -10,7 +10,6 @@ import { esc, formatDate } from './util.mjs';
 
 // --- icons -------------------------------------------------------------------
 
-const SIGIL_PATH = 'M12 1.5c.6 4.9 2.6 8.9 10.5 10.5-7.9 1.6-9.9 5.6-10.5 10.5C11.4 17.6 9.4 13.6 1.5 12 9.4 10.4 11.4 6.4 12 1.5z';
 const STROKE = {
   mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
   lock: '<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
@@ -30,7 +29,6 @@ const STROKE = {
 
 const icon = (name, cls = 'icon') =>
   `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${STROKE[name]}</svg>`;
-const sigil = (cls = 'sigil') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="${SIGIL_PATH}"/></svg>`;
 
 function brandIcon(platform) {
   const brand = BRAND_ICONS[platform];
@@ -41,8 +39,8 @@ function brandIcon(platform) {
 /** In the admin preview, marks a text so clicking it opens its field in the editor. */
 const edit = (ctx, path) => (ctx.preview ? ` data-edit="${path}" title="Click to edit"` : '');
 
-export function faviconSvg(accent) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="${accent}" d="${SIGIL_PATH}"/></svg>\n`;
+export function faviconSvg(colors) {
+  return `${markSvg(colors.accent, colors.onAccent)}\n`;
 }
 
 // --- pages -------------------------------------------------------------------
@@ -158,9 +156,7 @@ function contentSecurityPolicy(provider) {
 }
 
 function brand(settings, ctx) {
-  const logo = settings.theme.logo
-    ? `<img class="brand-logo" src="${esc(ctx.img(settings.theme.logo))}" alt="" width="36" height="36">`
-    : sigil('sigil brand-sigil');
+  const logo = settings.theme.logo ? `<img class="brand-logo" src="${esc(ctx.img(settings.theme.logo))}" alt="" width="36" height="36">` : '';
   return `<a class="brand" href="/">${logo}<span class="brand-name">${esc(settings.site.name)}</span></a>`;
 }
 
@@ -189,12 +185,12 @@ function socialLinks(settings, ctx, cls, where = 'all') {
 
 function header(settings, ctx, info) {
   const nav = settings.nav;
-  const divider = nav.dividers ? `<li class="nav-divider" aria-hidden="true">${sigil()}</li>` : '';
+  const divider = nav.dividers ? '<li class="nav-divider" aria-hidden="true"></li>' : '';
   const items = NAV_IDS.filter((id) => nav[id].enabled).map(
     (id) => `<li><a class="nav-link" href="${NAV_PATHS[id]}"${info.nav === id ? ' aria-current="page"' : ''}>${esc(nav[id].label)}</a></li>`
   );
-  // With "Home" hidden from the menu, the star mark links home instead.
-  if (!nav.home.enabled && info.id !== 'home') items.unshift(`<li><a class="nav-link nav-mark" href="/" aria-label="${esc(settings.site.name)}: home">${sigil()}</a></li>`);
+  // With "Home" hidden from the menu, the site name links home instead.
+  if (!nav.home.enabled && info.id !== 'home') items.unshift(`<li><a class="nav-link nav-mark" href="/">${esc(settings.site.name)}</a></li>`);
   const socials = nav.showSocials ? socialItems(settings, ctx, 'menu') : '';
   const classic = nav.style === 'classic';
   // In the classic header the brand sits on the left, except on the home page where the big logo shows the name.
@@ -205,7 +201,7 @@ function header(settings, ctx, info) {
   <nav class="nav-bar" id="site-menu" aria-label="Main">
     ${brandHtml}
     ${items.length ? `<ul class="nav-links">${items.join(divider)}</ul>` : ''}
-    ${socials ? `${items.length && nav.dividers ? `<span class="nav-divider nav-divider-socials" aria-hidden="true">${sigil()}</span>` : ''}<ul class="nav-socials">${socials}</ul>` : ''}
+    ${socials ? `${items.length && nav.dividers ? '<span class="nav-divider nav-divider-socials" aria-hidden="true"></span>' : ''}<ul class="nav-socials">${socials}</ul>` : ''}
     <a class="menu-close" href="#" aria-label="Close menu">${icon('close')}</a>
   </nav>
 </header>`;
@@ -263,7 +259,7 @@ function halftoneCanvas(settings, cls) {
 function layout(settings, ctx, info, main) {
   const s = settings;
   const t = s.theme;
-  const title = info.id === 'home' ? s.seo.title : `${info.title} · ${s.site.name}`;
+  const title = info.id === 'home' ? s.seo.title : `${info.title} | ${s.site.name}`;
   const description = info.description || s.seo.description;
   const noindex = !s.seo.indexable || info.noindex;
   const canonical = s.site.url + info.path;
@@ -272,7 +268,7 @@ function layout(settings, ctx, info, main) {
   const v = ctx.version ? `?v=${esc(ctx.version)}` : '';
   const favicon = t.favicon ? ctx.img(t.favicon) : `/assets/img/favicon.svg${v}`;
   const font = ctx.preview ? '' : preloadFont(t.headingFont);
-  const feed = s.nav.news.enabled ? `<link rel="alternate" type="application/rss+xml" title="${esc(`${s.news.heading} · ${s.site.name}`)}" href="/news/feed.xml">\n` : '';
+  const feed = s.nav.news.enabled ? `<link rel="alternate" type="application/rss+xml" title="${esc(`${s.news.heading} | ${s.site.name}`)}" href="/news/feed.xml">\n` : '';
   const crt = s.effects.crt;
   const crtAttrs = crt.enabled ? ` data-crt${crt.flicker ? ' data-crt-flicker' : ''}${crt.rgbText ? ' data-crt-rgb' : ''}${crt.vignette ? ' data-crt-vignette' : ''}` : '';
   // The home page draws its dots inside the hero; other pages get a fixed layer behind everything.
@@ -385,7 +381,6 @@ function signup(settings, ctx) {
   return `<div class="signup" data-signup>
     ${form}
     <div class="subscribe-success" data-success${showSuccess ? '' : ' hidden'} tabindex="-1">
-      <div class="success-icon">${icon('mail')}</div>
       <h3${edit(ctx, 'newsletter.successTitle')}>${esc(nl.successTitle)}</h3>
       <div class="prose"${edit(ctx, 'newsletter.successBody')}>${markdown(nl.successBody)}</div>
       ${wishlist(settings, ctx)}
@@ -416,7 +411,7 @@ function homePage(settings, ctx) {
     ? `<h1 class="home-logo">${
         h.logoImage
           ? `<img src="${esc(ctx.img(h.logoImage))}" alt="${esc(h.logoImageAlt || settings.site.name)}">`
-          : `${sigil('sigil wordmark-sigil')}<span class="wordmark">${esc(settings.site.name)}</span>`
+          : `<span class="wordmark">${esc(settings.site.name)}</span>`
       }</h1>`
     : `<h1 class="visually-hidden">${esc(settings.site.name)}</h1>`;
 
@@ -513,7 +508,7 @@ function rssFeed(settings) {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
-  <title>${esc(`${s.news.heading} · ${s.site.name}`)}</title>
+  <title>${esc(`${s.news.heading} | ${s.site.name}`)}</title>
   <link>${esc(s.site.url)}/news/</link>
   <description>${esc(plain(s.news.intro) || s.seo.description)}</description>
   <language>${esc(s.site.language)}</language>
@@ -545,7 +540,7 @@ function pressContent(settings, ctx, id) {
     case 'history':
       return pr[id] ? `<div class="prose">${markdown(pr[id])}</div>` : '';
     case 'features':
-      return pr.features.length ? `<ul class="feature-list">${pr.features.map((f) => `<li>${sigil('sigil perk-icon')}<span>${esc(f)}</span></li>`).join('')}</ul>` : '';
+      return pr.features.length ? `<ul class="feature-list">${pr.features.map((f) => `<li>${perkIconSvg('dot')}<span>${esc(f)}</span></li>`).join('')}</ul>` : '';
     case 'images': {
       const items = pr.images.filter((i) => i.src);
       return items.length
@@ -716,7 +711,7 @@ function privacyPage(settings, ctx) {
     <ul>${processors.join('')}</ul>
 
     <h2>International transfers</h2>
-    <p>Some of these providers process data in the United States or other countries outside the EU/EEA. Where that happens, the transfer is protected by appropriate safeguards such as the EU–US Data Privacy Framework or the European Commission's Standard Contractual Clauses.</p>
+    <p>Some of these providers process data in the United States or other countries outside the EU/EEA. Where that happens, the transfer is protected by appropriate safeguards such as the EU-U.S. Data Privacy Framework or the European Commission's Standard Contractual Clauses.</p>
 
     <h2>How long we keep your data</h2>
     <p>Your email address stays on the list until you unsubscribe or ask us to delete it. After you unsubscribe, the provider may keep your address on a suppression list so you are never emailed again by mistake; ask us if you want it removed completely. Sign-ups that are never confirmed receive no newsletters and are removed.</p>
@@ -750,7 +745,6 @@ function confirmedPage(settings, ctx) {
   const nl = settings.newsletter;
   return `<section class="page page-center">
   <div class="container narrow">
-    <div class="success-icon success-icon-large">${icon('check')}</div>
     <h1${edit(ctx, 'newsletter.confirmedTitle')}>${esc(nl.confirmedTitle)}</h1>
     <div class="prose lead"${edit(ctx, 'newsletter.confirmedBody')}>${markdown(nl.confirmedBody)}</div>
     ${wishlist(settings, ctx, 'wishlist-large')}
@@ -769,9 +763,8 @@ function legalPage(settings) {
 function notFoundPage() {
   return `<section class="page page-center">
   <div class="container narrow">
-    <p class="eyebrow">${sigil()}<span>404</span></p>
-    <h1>This page wandered off into the fog.</h1>
-    <p class="lead">The link may be old, or the page may have moved.</p>
+    <h1>Page not found</h1>
+    <p class="lead">The link might be old, or the page has moved.</p>
     <p class="actions"><a class="btn btn-primary" href="/">Back to the homepage</a></p>
   </div>
 </section>`;
@@ -824,7 +817,7 @@ export function renderSite(settings, opts = {}) {
   if (s.nav.news.enabled) files['news/feed.xml'] = rssFeed(s);
 
   files['assets/css/theme.css'] = themeCss(s.theme, { effects: s.effects, textStyles: s.textStyles, perkIcon: perkCss(s), nav: s.nav.look });
-  files['assets/img/favicon.svg'] = faviconSvg(s.theme.colors.accent);
+  files['assets/img/favicon.svg'] = faviconSvg(s.theme.colors);
 
   const today = ctx.now.toISOString().slice(0, 10);
   const indexable = pages.filter((id) => !pageInfo(s, id).noindex);

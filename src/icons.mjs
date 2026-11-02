@@ -37,8 +37,8 @@ export const BRAND_ICONS = {
 
 // Icons for the subscriber perks list. `fill` is a filled path, `stroke` is outline markup. 24x24 viewBox.
 export const PERK_ICONS = {
-  sparkle: { label: 'Four-point star', fill: 'M12 1.5c.6 4.9 2.6 8.9 10.5 10.5-7.9 1.6-9.9 5.6-10.5 10.5C11.4 17.6 9.4 13.6 1.5 12 9.4 10.4 11.4 6.4 12 1.5z' },
-  star: { label: 'Star', fill: 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z' },
+  dot: { label: 'Dot', fill: 'M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10z' },
+  square: { label: 'Square', fill: 'M8 8h8v8H8z' },
   check: { label: 'Tick', stroke: '<path d="m5 12.5 4.5 4.5L19 7.5"/>' },
   checkCircle: { label: 'Tick in a circle', stroke: '<circle cx="12" cy="12" r="9"/><path d="m8 12.5 3 3 5-6"/>' },
   heart: { label: 'Heart', fill: 'M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.1 5.4 3.1 1.8-2 3.3-3.1 5.4-3.1 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z' },
@@ -53,12 +53,17 @@ export const PERK_ICONS = {
   mail: { label: 'Envelope', stroke: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>' },
   chevron: { label: 'Arrow', stroke: '<path d="m9 5 7 7-7 7"/>' },
   plus: { label: 'Plus', stroke: '<path d="M12 5v14M5 12h14"/>' },
-  dot: { label: 'Dot', fill: 'M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10z' },
 };
 
 export function perkIconSvg(id, cls = 'perk-icon') {
-  const icon = PERK_ICONS[id] ?? PERK_ICONS.sparkle;
+  const icon = PERK_ICONS[id] ?? PERK_ICONS.dot;
   return icon.fill
     ? `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="${icon.fill}"/></svg>`
     : `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${icon.stroke}</svg>`;
 }
+
+// The site's mark: a blocky "E" on a 16x16 grid, so it stays crisp as a 16px favicon.
+export const MARK_PATH = 'M5 3h6v2H7v2h3v2H7v2h4v2H5z';
+
+export const markSvg = (bg, fg) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><rect width="16" height="16" rx="3" fill="${bg}"/><path fill="${fg}" d="${MARK_PATH}"/></svg>`;
